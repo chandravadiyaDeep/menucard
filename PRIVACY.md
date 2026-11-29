@@ -40,3 +40,11 @@
 - Review Open Food Facts' current API and data licensing terms.
 - Complete Google Play Data safety and Apple App Privacy declarations accurately.
 - Add an explicit AI data disclosure and consent flow before enabling remote AI.
+
+
+## Optional local AI assistant
+- The app can send the current scan preview and the user's question to the AI endpoint explicitly configured in the build.
+- The request is made only after the user submits a question in the Ask AI sheet.
+- Wi-Fi QR passwords are masked before scan context is sent to the AI endpoint.
+- The included self-hosted backend is intended for local development. If a different endpoint is configured, the operator of that endpoint receives the submitted scan context and question.
+- Do not configure an untrusted endpoint. Do not send sensitive QR payloads.
