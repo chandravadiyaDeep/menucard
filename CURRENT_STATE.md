@@ -24,6 +24,7 @@
 - Local scan history with delete and clear controls.
 - Copy, share, and native text-to-speech actions.
 - Optional, user-consented Open Food Facts lookup for supported retail product barcodes.
+- Contextual Ask AI UI and a local Ollama + FastAPI backend using Qwen3 1.7B.
 - Unit tests for the classifier and scan-record serialization.
 - Android/iOS CI workflows and platform bootstrap scripts.
 
@@ -43,7 +44,8 @@
 - No release APK or IPA has been published.
 
 ## Not yet complete
-- AI question answering and a secure production inference endpoint.
+- Validate local AI backend on a real machine and evaluate answer quality/latency.
+- Secure production AI inference endpoint with authentication, HTTPS, rate limits, and monitoring.
 - Gallery image scanning and manual barcode entry.
 - Wider category catalogues, including validated India-specific sources.
 - Localizations and language selection.
