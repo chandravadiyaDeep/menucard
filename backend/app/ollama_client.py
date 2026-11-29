@@ -18,6 +18,7 @@ async def ask_model(
     payload = {
         "model": OLLAMA_MODEL,
         "stream": False,
+        "think": False,
         "messages": build_messages(
             scan_type=scan_type,
             scan_content=scan_content,
