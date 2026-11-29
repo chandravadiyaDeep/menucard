@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../models/scan_record.dart';
@@ -94,7 +94,7 @@ class _HistoryPageState extends State<HistoryPage> {
           return ListView.separated(
             padding: const EdgeInsets.fromLTRB(18, 10, 18, 28),
             itemCount: records.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 9),
+            separatorBuilder: (_, _) => const SizedBox(height: 9),
             itemBuilder: (context, index) {
               final record = records[index];
               final classification = PayloadClassifier.classify(
