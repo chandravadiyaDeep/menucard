@@ -20,6 +20,32 @@ flutter create \
 cp -R "$TEMP_DIR/native/android" "$ROOT_DIR/android"
 cp -R "$TEMP_DIR/native/ios" "$ROOT_DIR/ios"
 
+# Permit cleartext only to the Android emulator host bridge for local AI development.
+# Production endpoints must use HTTPS.
+python3 - "$ROOT_DIR/android/app/src/main/AndroidManifest.xml" "$ROOT_DIR/android/app/src/main/res/xml/network_security_config.xml" <<'PY'
+import pathlib
+import sys
+
+manifest_path = pathlib.Path(sys.argv[1])
+manifest = manifest_path.read_text(encoding="utf-8")
+manifest = manifest.replace(
+    "<application",
+    '<application android:networkSecurityConfig="@xml/network_security_config"',
+    1,
+)
+manifest_path.write_text(manifest, encoding="utf-8")
+
+config_path = pathlib.Path(sys.argv[2])
+config_path.parent.mkdir(parents=True, exist_ok=True)
+config_path.write_text("""<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>
+""", encoding="utf-8")
+PY
+
 # Add a clear iOS camera permission explanation to the generated app plist.
 python3 - "$ROOT_DIR/ios/Runner/Info.plist" <<'PY'
 import plistlib
