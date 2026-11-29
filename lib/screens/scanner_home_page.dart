@@ -30,7 +30,6 @@ class _ScannerHomePageState extends State<ScannerHomePage> {
       BarcodeFormat.code39,
       BarcodeFormat.code93,
       BarcodeFormat.codabar,
-      BarcodeFormat.itf14,
       BarcodeFormat.dataMatrix,
       BarcodeFormat.pdf417,
       BarcodeFormat.aztec,
