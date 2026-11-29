@@ -16,7 +16,7 @@ Scan something, understand it, and listen to the result.
 - Automated unit tests and Android/iOS CI build workflows.
 
 ## Deliberately excluded from this first build
-- AI chat / contextual question answering.
+- Public production AI hosting, authentication, and AI usage billing. The MVP includes a contextual chat UI and a local self-hosted development backend.
 - General product catalogue coverage across all categories.
 - Product authenticity, safety, or medical claims.
 - Login, cloud history, and account synchronization.
@@ -46,10 +46,12 @@ Scan something, understand it, and listen to the result.
 - [ ] Verify source attribution and current data/API license requirements.
 
 ### Gate 4 — AI product capability
-- [ ] Select a model with acceptable quality, latency, resource needs, and license.
-- [ ] Implement a self-hostable inference service and API.
-- [ ] Ground answers in decoded content and sourced records; treat scan content as untrusted.
-- [ ] Add consent, privacy disclosure, authentication, rate limits, and safe deployment.
+- [x] Add a self-hostable Ollama + FastAPI inference service.
+- [x] Add contextual Ask AI UI with explicit user submission.
+- [x] Treat scanned content as untrusted data in the system prompt.
+- [x] Select Qwen3 1.7B as the initial local model candidate (Apache-2.0 model card).
+- [ ] Run the model and measure answer quality, latency, and resource use on the target development machine.
+- [ ] Add authentication, rate limits, HTTPS, monitoring, and secure deployment before any public endpoint.
 - [ ] Never embed provider secrets in the mobile app.
 
 ### Gate 5 — Store release
