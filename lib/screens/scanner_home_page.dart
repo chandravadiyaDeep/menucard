@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
@@ -53,24 +55,33 @@ class _ScannerHomePageState extends State<ScannerHomePage> {
     if (detected == null) return;
 
     _handlingScan = true;
-    await _controller.stop();
-
-    final record = ScanRecord.create(
-      rawValue: detected.rawValue!.trim(),
-      format: detected.format.name,
-    );
-
-    final isWifiPayload = record.rawValue.toUpperCase().startsWith('WIFI:');
-    var savedToHistory = false;
-
     try {
+      await _controller.stop();
+
+      final record = ScanRecord.create(
+        rawValue: detected.rawValue!.trim(),
+        format: detected.format.name,
+      );
+      final isWifiPayload = record.rawValue.toUpperCase().startsWith('WIFI:');
+      var savedToHistory = false;
+
       // Wi-Fi QR codes may contain passwords, so never persist them in history.
       if (!isWifiPayload) {
-        await _historyStore.save(record);
-        savedToHistory = true;
+        try {
+          await _historyStore.save(record);
+          savedToHistory = true;
+        } catch (_) {
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('The scan was read, but could not be saved.'),
+              ),
+            );
+          }
+        }
       }
-      if (!mounted) return;
 
+      if (!mounted) return;
       await Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (_) => ScanResultPage(
@@ -79,24 +90,14 @@ class _ScannerHomePageState extends State<ScannerHomePage> {
           ),
         ),
       );
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('The scan was read, but could not be saved.')),
-        );
-        await Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => ScanResultPage(
-              record: record,
-              savedToHistory: false,
-            ),
-          ),
-        );
-      }
     } finally {
       _handlingScan = false;
       if (mounted) {
-        await _controller.start();
+        try {
+          await _controller.start();
+        } catch (_) {
+          // Camera permission or lifecycle changes can prevent a restart.
+        }
       }
     }
   }
@@ -119,7 +120,7 @@ class _ScannerHomePageState extends State<ScannerHomePage> {
 
   @override
   void dispose() {
-    _controller.dispose();
+    unawaited(_controller.dispose());
     super.dispose();
   }
 
