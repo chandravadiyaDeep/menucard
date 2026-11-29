@@ -198,3 +198,14 @@ Related references:
 - Google ML Kit iOS API: https://developers.google.com/ml-kit/vision/barcode-scanning/ios
 - Flutter shared preferences: https://pub.dev/packages/shared_preferences
 - Flutter TTS: https://pub.dev/packages/flutter_tts
+
+
+## 11. Local AI model selection for the MVP
+
+**Initial model candidate:** Qwen3 1.7B through Ollama (`qwen3:1.7b`).
+- Ollama model library: https://ollama.com/library/qwen3:1.7b
+- Qwen3 1.7B model card: https://huggingface.co/Qwen/Qwen3-1.7B
+- The cited Hugging Face model card identifies Apache-2.0 licensing. Verify the exact model artifact and all redistributed components before a commercial release.
+- Ollama's library lists the 1.7B quantized model at approximately 1.4 GB. Actual RAM/latency requirements depend on quantization, context, and hardware.
+- Selected as a local-development baseline to avoid a hosted API key, not as a final quality winner.
+- The backend is provider-isolated behind an Ollama client module. Evaluate larger or different open models after measuring answer faithfulness, multilingual quality, latency, and memory on target hardware.
