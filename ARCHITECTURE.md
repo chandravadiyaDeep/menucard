@@ -155,3 +155,16 @@ Before selecting a provider or framework:
 ## 10. Implementation status
 
 No application code or dependencies have been added as part of this architecture proposal. This document is for discussion and research only.
+
+
+## 11. MVP implementation mapping
+
+The first Flutter implementation uses:
+- `mobile_scanner` for a branded camera screen and native Android/iOS decoding.
+- `PayloadClassifier` for local QR payload classification and safe-action decisions.
+- `HistoryStore` for local-only history, excluding Wi-Fi QR payloads.
+- `OpenFoodFactsService` for optional, user-consented food catalogue lookup.
+- `flutter_tts` for native device read-aloud.
+- `share_plus` and `url_launcher` for user-initiated sharing and HTTP(S) opening.
+
+AI inference is not part of the shipped MVP code yet. It requires a separate model service, secure deployment, and a mobile-to-backend trust design. Do not ship a model API key inside the app.
