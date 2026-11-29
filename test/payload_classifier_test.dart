@@ -14,19 +14,22 @@ void main() {
       expect(result.displayValue, 'https://example.com/path');
     });
 
-    test('recognizes a Wi-Fi payload and masks its password in the preview', () {
-      final result = PayloadClassifier.classify(
-        rawValue: 'WIFI:T:WPA;S:Home;P:secret123;;',
-        format: 'qrCode',
-      );
+    test(
+      'recognizes a Wi-Fi payload and masks its password in the preview',
+      () {
+        final result = PayloadClassifier.classify(
+          rawValue: 'WIFI:T:WPA;S:Home;P:secret123;;',
+          format: 'qrCode',
+        );
 
-      expect(result.type, ScanContentType.wifi);
-      expect(
-        result.displayValue,
-        'Wi-Fi configuration detected. Credentials hidden.',
-      );
-      expect(result.displayValue, isNot(contains('secret123')));
-    });
+        expect(result.type, ScanContentType.wifi);
+        expect(
+          result.displayValue,
+          'Wi-Fi configuration detected. Credentials hidden.',
+        );
+        expect(result.displayValue, isNot(contains('secret123')));
+      },
+    );
 
     test('recognizes an EAN-13 product identifier', () {
       final result = PayloadClassifier.classify(

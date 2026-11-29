@@ -32,7 +32,8 @@ class HistoryStore {
   Future<void> save(ScanRecord record) async {
     final records = await load();
     records.removeWhere(
-      (item) => item.rawValue == record.rawValue && item.format == record.format,
+      (item) =>
+          item.rawValue == record.rawValue && item.format == record.format,
     );
     records.insert(0, record);
 

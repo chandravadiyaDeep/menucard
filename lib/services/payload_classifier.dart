@@ -31,12 +31,7 @@ enum ScanContentType {
 }
 
 class PayloadClassifier {
-  static const Set<String> _productFormats = {
-    'ean13',
-    'ean8',
-    'upca',
-    'upce',
-  };
+  static const Set<String> _productFormats = {'ean13', 'ean8', 'upca', 'upce'};
 
   static ScanClassification classify({
     required String rawValue,
@@ -55,8 +50,7 @@ class PayloadClassifier {
         type: ScanContentType.productBarcode,
         typeLabel: 'PRODUCT BARCODE',
         title: 'Product identifier',
-        summary:
-            'This barcode contains a product identifier. Product details are looked up separately and may not be available in public catalogues.',
+        summary: 'This barcode contains a product identifier. Product details are looked up separately and may not be available in public catalogues.',
         displayValue: raw,
       );
     }
@@ -81,8 +75,7 @@ class PayloadClassifier {
         type: ScanContentType.webLink,
         typeLabel: 'WEBSITE LINK',
         title: parsed.host,
-        summary:
-            'A website address was found. Review the destination before opening it.',
+        summary: 'A website address was found. Review the destination before opening it.',
         displayValue: raw,
         safeUri: parsed,
       );
@@ -95,8 +88,7 @@ class PayloadClassifier {
           type: ScanContentType.webLink,
           typeLabel: 'WEBSITE LINK',
           title: uri.host,
-          summary:
-              'A website address was found. Review the destination before opening it.',
+          summary: 'A website address was found. Review the destination before opening it.',
           displayValue: raw,
           safeUri: uri,
         );
@@ -110,8 +102,7 @@ class PayloadClassifier {
         type: ScanContentType.wifi,
         typeLabel: 'WI-FI CONFIGURATION',
         title: 'Network details',
-        summary:
-            'This QR code contains Wi-Fi configuration. The password is hidden in the preview. ScanWise will never connect automatically.',
+        summary: 'This QR code contains Wi-Fi configuration. The password is hidden in the preview. ScanWise will never connect automatically.',
         displayValue: 'Wi-Fi configuration detected. Credentials hidden.',
       );
     }
@@ -121,8 +112,7 @@ class PayloadClassifier {
         type: ScanContentType.contact,
         typeLabel: 'CONTACT CARD',
         title: 'Contact information',
-        summary:
-            'This QR code contains contact details. Review them before saving or sharing.',
+        summary: 'This QR code contains contact details. Review them before saving or sharing.',
         displayValue: raw,
       );
     }
@@ -142,8 +132,7 @@ class PayloadClassifier {
         type: ScanContentType.phone,
         typeLabel: 'PHONE NUMBER',
         title: 'Phone action',
-        summary:
-            'A phone number was found. ScanWise will not place a call automatically.',
+        summary: 'A phone number was found. ScanWise will not place a call automatically.',
         displayValue: raw,
       );
     }

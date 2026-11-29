@@ -83,10 +83,8 @@ class _ScannerHomePageState extends State<ScannerHomePage> {
       if (!mounted) return;
       await Navigator.of(context).push(
         MaterialPageRoute<void>(
-          builder: (_) => ScanResultPage(
-            record: record,
-            savedToHistory: savedToHistory,
-          ),
+          builder: (_) =>
+              ScanResultPage(record: record, savedToHistory: savedToHistory),
         ),
       );
     } finally {
@@ -112,9 +110,8 @@ class _ScannerHomePageState extends State<ScannerHomePage> {
   }
 
   Future<void> _openHistory() async {
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const HistoryPage()),
-    );
+    await Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const HistoryPage()));
   }
 
   @override
@@ -233,7 +230,9 @@ class _ScannerHomePageState extends State<ScannerHomePage> {
                     decoration: BoxDecoration(
                       color: const Color(0xE910192A),
                       borderRadius: BorderRadius.circular(24),
-                      border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.1),
+                      ),
                       boxShadow: const [
                         BoxShadow(
                           color: Colors.black38,

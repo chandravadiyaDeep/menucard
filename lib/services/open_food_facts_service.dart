@@ -35,10 +35,7 @@ class OpenFoodFactsService {
     final uri = Uri.https(
       'world.openfoodfacts.org',
       '/api/v3/product/$barcode.json',
-      {
-        'fields':
-            'product_name,brands,quantity,categories,ingredients_text',
-      },
+      {'fields': 'product_name,brands,quantity,categories,ingredients_text'},
     );
     final client = http.Client();
 
@@ -65,8 +62,7 @@ class OpenFoodFactsService {
       if (payload['status'] != 1 || product is! Map) {
         return const ProductLookupResult(
           found: false,
-          message:
-              'No matching food product was found in Open Food Facts. This does not mean the barcode is invalid.',
+          message: 'No matching food product was found in Open Food Facts. This does not mean the barcode is invalid.',
         );
       }
 
@@ -90,7 +86,8 @@ class OpenFoodFactsService {
     } on TimeoutException {
       return const ProductLookupResult(
         found: false,
-        message: 'The product lookup timed out. You can still use the scan result.',
+        message:
+            'The product lookup timed out. You can still use the scan result.',
       );
     } on FormatException {
       return const ProductLookupResult(

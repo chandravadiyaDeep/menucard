@@ -32,7 +32,9 @@ class _HistoryPageState extends State<HistoryPage> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Clear scan history?'),
-        content: const Text('This removes all scan records stored on this device.'),
+        content: const Text(
+          'This removes all scan records stored on this device.',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -54,9 +56,7 @@ class _HistoryPageState extends State<HistoryPage> {
 
   Future<void> _openRecord(ScanRecord record) async {
     await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => ScanResultPage(record: record),
-      ),
+      MaterialPageRoute<void>(builder: (_) => ScanResultPage(record: record)),
     );
     if (mounted) _refresh();
   }

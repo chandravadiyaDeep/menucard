@@ -37,9 +37,9 @@ class ScanRecord {
   final DateTime scannedAt;
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'rawValue': rawValue,
-        'format': format,
-        'scannedAt': scannedAt.toIso8601String(),
-      };
+    'id': id,
+    'rawValue': rawValue,
+    'format': format,
+    'scannedAt': scannedAt.toIso8601String(),
+  };
 }

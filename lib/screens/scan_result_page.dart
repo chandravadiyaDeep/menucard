@@ -53,15 +53,16 @@ class _ScanResultPageState extends State<ScanResultPage> {
   Future<void> _copyValue() async {
     await Clipboard.setData(ClipboardData(text: widget.record.rawValue));
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Original scan value copied')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('Original scan value copied')));
   }
 
   Future<void> _shareValue() async {
     await SharePlus.instance.share(
       ShareParams(
-        text: 'ScanWise scan\nType: ${_classification.typeLabel}\n'
+        text:
+            'ScanWise scan\nType: ${_classification.typeLabel}\n'
             '${_classification.displayValue}',
       ),
     );
@@ -96,7 +97,8 @@ class _ScanResultPageState extends State<ScanResultPage> {
 
   Future<void> _speak() async {
     // Speak the redacted preview rather than exposing Wi-Fi passwords aloud.
-    final text = '${_classification.title}. ${_classification.summary}. '
+    final text =
+        '${_classification.title}. ${_classification.summary}. '
         '${_classification.displayValue}';
     await _tts.stop();
     await _tts.speak(text);
@@ -138,9 +140,15 @@ class _ScanResultPageState extends State<ScanResultPage> {
               gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [Color(0xFF17364A), Color(0xFF111A2B), Color(0xFF101827)],
+                colors: [
+                  Color(0xFF17364A),
+                  Color(0xFF111A2B),
+                  Color(0xFF101827),
+                ],
               ),
-              border: Border.all(color: ScanWiseApp.cyan.withValues(alpha: 0.22)),
+              border: Border.all(
+                color: ScanWiseApp.cyan.withValues(alpha: 0.22),
+              ),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -167,9 +175,8 @@ class _ScanResultPageState extends State<ScanResultPage> {
                 const SizedBox(height: 18),
                 Text(
                   classification.title,
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                        fontSize: 27,
-                      ),
+                  style: Theme.of(context).textTheme.headlineMedium
+                      ?.copyWith(fontSize: 27),
                 ),
                 const SizedBox(height: 9),
                 Text(
@@ -265,10 +272,7 @@ class _ScanResultPageState extends State<ScanResultPage> {
 }
 
 class _ProductDetails extends StatelessWidget {
-  const _ProductDetails({
-    required this.future,
-    required this.onLookup,
-  });
+  const _ProductDetails({required this.future, required this.onLookup});
 
   final Future<ProductLookupResult>? future;
   final VoidCallback onLookup;
@@ -301,7 +305,9 @@ class _ProductDetails extends StatelessWidget {
               label: const Text('Look up food product'),
               style: OutlinedButton.styleFrom(
                 foregroundColor: ScanWiseApp.cyan,
-                side: BorderSide(color: ScanWiseApp.cyan.withValues(alpha: 0.35)),
+                side: BorderSide(
+                  color: ScanWiseApp.cyan.withValues(alpha: 0.35),
+                ),
               ),
             ),
           ],
@@ -385,7 +391,8 @@ class _ProductDetails extends StatelessWidget {
                   fontWeight: FontWeight.w800,
                 ),
               ),
-              if (result.brand != null) _DetailLine(label: 'Brand', value: result.brand!),
+              if (result.brand != null)
+                _DetailLine(label: 'Brand', value: result.brand!),
               if (result.quantity != null)
                 _DetailLine(label: 'Pack size', value: result.quantity!),
               if (result.categories != null)
@@ -395,7 +402,11 @@ class _ProductDetails extends StatelessWidget {
               const SizedBox(height: 12),
               const Text(
                 'Source: Open Food Facts · community-contributed catalogue data. Check the package for authoritative product information.',
-                style: TextStyle(color: ScanWiseApp.muted, fontSize: 11, height: 1.4),
+                style: TextStyle(
+                  color: ScanWiseApp.muted,
+                  fontSize: 11,
+                  height: 1.4,
+                ),
               ),
             ],
           ),
@@ -527,7 +538,11 @@ class _TrustNote extends StatelessWidget {
           Expanded(
             child: Text(
               'A successful scan only confirms that a code was decoded. It does not prove that a website, product, or claim is safe or authentic.',
-              style: TextStyle(color: ScanWiseApp.muted, fontSize: 11, height: 1.45),
+              style: TextStyle(
+                color: ScanWiseApp.muted,
+                fontSize: 11,
+                height: 1.45,
+              ),
             ),
           ),
         ],
@@ -535,7 +550,6 @@ class _TrustNote extends StatelessWidget {
     );
   }
 }
-
 
 class _AskAiCard extends StatelessWidget {
   const _AskAiCard({required this.onPressed});
@@ -590,8 +604,11 @@ class _AskAiCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.arrow_forward_ios_rounded,
-                  color: ScanWiseApp.cyan, size: 15),
+              const Icon(
+                Icons.arrow_forward_ios_rounded,
+                color: ScanWiseApp.cyan,
+                size: 15,
+              ),
             ],
           ),
         ),
