@@ -27,9 +27,10 @@ Scan something, understand it, and listen to the result.
 ## Release gates
 
 ### Gate 1 — Build integrity
-- [ ] Android CI: dependency resolution, format, analyze, unit tests, debug APK.
-- [ ] iOS CI: dependency resolution and no-code-sign build.
-- [ ] Resolve all warnings and failures that affect correctness or maintainability.
+- [x] Android CI: dependency resolution, format, analyze, unit tests, debug APK.
+- [x] iOS CI: dependency resolution and no-code-sign build.
+- [x] Resolve all warnings and failures found by the latest CI run.
+- [x] Commit generated Android/iOS native scaffolding and dependency lockfile.
 
 ### Gate 2 — Physical device validation
 - [ ] Android phone: permission denial/grant, camera lifecycle, flashlight, camera switch.
