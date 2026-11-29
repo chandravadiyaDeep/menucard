@@ -196,7 +196,7 @@ class _ScanResultPageState extends State<ScanResultPage> {
             ),
           ),
           const SizedBox(height: 18),
-          if (classification.isProductBarcode && _productLookup != null)
+          if (classification.isProductBarcode)
             _ProductDetails(
               future: _productLookup,
               onLookup: _startProductLookup,
