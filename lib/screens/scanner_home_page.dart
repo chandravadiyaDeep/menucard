@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../app.dart';
@@ -30,7 +30,7 @@ class _ScannerHomePageState extends State<ScannerHomePage> {
       BarcodeFormat.code39,
       BarcodeFormat.code93,
       BarcodeFormat.codabar,
-      BarcodeFormat.itf,
+      BarcodeFormat.itf14,
       BarcodeFormat.dataMatrix,
       BarcodeFormat.pdf417,
       BarcodeFormat.aztec,
