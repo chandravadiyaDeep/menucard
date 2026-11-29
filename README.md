@@ -33,7 +33,7 @@ The Flutter scanner package is BSD-3-Clause, but the underlying Android ML Kit a
 
 ## Requirements
 
-- Flutter stable with Dart 3.11 or later.
+- Flutter stable with Dart 3.13 or later.
 - Android Studio / Android SDK and Java 17 for Android builds.
 - macOS with Xcode for iOS builds.
 - A physical phone is recommended for camera and TTS validation.
