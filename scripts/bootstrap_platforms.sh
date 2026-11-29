@@ -32,6 +32,7 @@ with open(path, "rb") as source:
 data["NSCameraUsageDescription"] = (
     "ScanWise uses your camera to scan QR codes and barcodes on your device."
 )
+data.setdefault("NSAppTransportSecurity", {})["NSAllowsLocalNetworking"] = True
 
 with open(path, "wb") as target:
     plistlib.dump(data, target)
