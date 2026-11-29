@@ -39,7 +39,7 @@ iOS simulator (run on macOS):
 flutter run --dart-define=SCANWISE_AI_BASE_URL=http://127.0.0.1:8000
 ```
 
-For a physical phone, use the computer's LAN IP address and make the API port reachable on that trusted network. The default Compose binding is localhost-only. If you change it to a LAN binding, use a trusted private network and firewall rules; do not expose this unauthenticated development API to the public internet.
+The current API has no authentication. Keep it bound to localhost and use it only from an Android emulator or iOS simulator. Do not change the port binding to expose it to a physical device or public network until HTTPS, authentication, rate limits, and firewall controls have been implemented.
 
 ## API
 
