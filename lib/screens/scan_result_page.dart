@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
@@ -38,8 +40,8 @@ class _ScanResultPageState extends State<ScanResultPage> {
     );
     // Product lookups are opt-in because the barcode is sent to an external catalogue.
     _productLookup = null;
-    _tts.setLanguage('en-US');
-    _tts.setSpeechRate(0.48);
+    unawaited(_tts.setLanguage('en-US'));
+    unawaited(_tts.setSpeechRate(0.48));
   }
 
   void _startProductLookup() {
@@ -102,7 +104,7 @@ class _ScanResultPageState extends State<ScanResultPage> {
 
   @override
   void dispose() {
-    _tts.stop();
+    unawaited(_tts.stop());
     super.dispose();
   }
 
