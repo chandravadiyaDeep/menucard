@@ -44,14 +44,17 @@ The Flutter scanner package is BSD-3-Clause, but the underlying Android ML Kit a
 git clone https://github.com/chandravadiyaDeep/menucard.git
 cd menucard
 git checkout feature/scanwise-mobile-mvp
-.scriptsootstrap_platforms.ps1
+# If this checkout does not contain native platform folders yet, generate them once.
+if (!(Test-Path android) -and !(Test-Path ios)) {
+    .scriptsootstrap_platforms.ps1
+}
 flutter pub get
 flutter analyze
 flutter test
 flutter run
 ```
 
-The bootstrap script creates native Android/iOS scaffolding in a temporary directory and copies only those platform folders into the repository. It does not overwrite the Dart app source. It adds the iOS camera permission description. Do not run it again if `android/` or `ios/` already exists.
+The bootstrap script creates native Android/iOS scaffolding in a temporary directory and copies only those platform folders into the repository. It does not overwrite the Dart app source. It adds camera permission descriptions and the development-only local networking rules needed for the local AI emulator endpoint. The CI workflow will commit generated native scaffolding and the dependency lockfile after a successful build. Do not run the script if either `android/` or `ios/` already exists.
 
 ## Build
 
