@@ -177,3 +177,24 @@ For every candidate, record:
 - Ollama API: https://docs.ollama.com/api
 - PaddleOCR: https://www.paddleocr.ai/
 - Kokoro model card: https://huggingface.co/hexgrad/Kokoro-82M
+
+
+## 10. Selected first mobile scanner integration
+
+**MVP selection:** Flutter + `mobile_scanner` (BSD-3-Clause).
+
+- Package: https://pub.dev/packages/mobile_scanner
+- Current research version: 7.5.0.
+- The package presents a single Flutter API and supports Android and iOS.
+- Its documented native implementations are CameraX/ML Kit on Android and AVFoundation/Apple Vision on iOS. The web implementation uses browser BarcodeDetector with ZXing-based fallbacks.
+- This is a pragmatic abstraction for a branded scanner UI, not an open-source-only scanning engine.
+- Android uses the bundled ML Kit model by default in the package, increasing app size by roughly 3–10 MB but avoiding a first-use model download. The unbundled alternative depends on Google Play services and can require a model download.
+- The selected MVP uses the bundled default to prioritize first-run reliability. App size and device compatibility must be measured in CI/release builds.
+- Keep the app's feature code independent from `mobile_scanner` result types where practical so another provider can be substituted later.
+
+Related references:
+- Package and platform/backend details: https://pub.dev/packages/mobile_scanner
+- Google ML Kit Android model options: https://developers.google.com/ml-kit/vision/barcode-scanning/android
+- Google ML Kit iOS API: https://developers.google.com/ml-kit/vision/barcode-scanning/ios
+- Flutter shared preferences: https://pub.dev/packages/shared_preferences
+- Flutter TTS: https://pub.dev/packages/flutter_tts
