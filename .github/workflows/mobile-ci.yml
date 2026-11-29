@@ -36,8 +36,16 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Generate native platform scaffolding
-        run: bash scripts/bootstrap_platforms.sh
+      - name: Generate native platform scaffolding when absent
+        run: |
+          if [ -d android ] && [ -d ios ]; then
+            echo "Native platform scaffolding is already present."
+          elif [ ! -e android ] && [ ! -e ios ]; then
+            bash scripts/bootstrap_platforms.sh
+          else
+            echo "Only one native platform directory exists; refusing an incomplete build."
+            exit 1
+          fi
 
       - name: Install dependencies
         run: flutter pub get
@@ -64,10 +72,10 @@ jobs:
       - name: Commit Dart formatting
         if: github.event_name == 'push'
         run: |
-          if ! git diff --quiet -- lib test pubspec.lock analysis_options.yaml; then
+          if ! git diff --quiet -- lib test pubspec.lock analysis_options.yaml android ios; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add lib test pubspec.lock analysis_options.yaml
+            git add lib test pubspec.lock analysis_options.yaml android ios
             git commit -m "Apply Dart formatting"
             git push
           fi
@@ -85,8 +93,16 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Generate native platform scaffolding
-        run: bash scripts/bootstrap_platforms.sh
+      - name: Generate native platform scaffolding when absent
+        run: |
+          if [ -d android ] && [ -d ios ]; then
+            echo "Native platform scaffolding is already present."
+          elif [ ! -e android ] && [ ! -e ios ]; then
+            bash scripts/bootstrap_platforms.sh
+          else
+            echo "Only one native platform directory exists; refusing an incomplete build."
+            exit 1
+          fi
 
       - name: Install dependencies
         run: flutter pub get
