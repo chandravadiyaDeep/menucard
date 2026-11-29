@@ -60,13 +60,23 @@ class _ScannerHomePageState extends State<ScannerHomePage> {
       format: detected.format.name,
     );
 
+    final isWifiPayload = record.rawValue.toUpperCase().startsWith('WIFI:');
+    var savedToHistory = false;
+
     try {
-      await _historyStore.save(record);
+      // Wi-Fi QR codes may contain passwords, so never persist them in history.
+      if (!isWifiPayload) {
+        await _historyStore.save(record);
+        savedToHistory = true;
+      }
       if (!mounted) return;
 
       await Navigator.of(context).push(
         MaterialPageRoute<void>(
-          builder: (_) => ScanResultPage(record: record),
+          builder: (_) => ScanResultPage(
+            record: record,
+            savedToHistory: savedToHistory,
+          ),
         ),
       );
     } catch (_) {
@@ -76,7 +86,10 @@ class _ScannerHomePageState extends State<ScannerHomePage> {
         );
         await Navigator.of(context).push(
           MaterialPageRoute<void>(
-            builder: (_) => ScanResultPage(record: record),
+            builder: (_) => ScanResultPage(
+              record: record,
+              savedToHistory: false,
+            ),
           ),
         );
       }
