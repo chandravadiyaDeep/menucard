@@ -105,6 +105,12 @@ iOS builds require macOS and Xcode. A signed App Store archive also requires you
 - Read-aloud uses the device's installed speech engine.
 - See [PRIVACY.md](PRIVACY.md) for the current data-flow summary.
 
+## Build verification
+
+The latest GitHub Actions run passed Android analysis, unit tests, and debug APK build; the iOS no-code-sign build and backend tests also passed. [Open the successful CI run](https://github.com/chandravadiyaDeep/menucard/actions/runs/46222218757) and download the `scanwise-android-debug` artifact from its Artifacts section.
+
+The Android debug APK is approximately 178 MiB. It is intended for device testing, not Play Store distribution.
+
 ## Important current limitations
 
 This is an MVP foundation, not yet a public-store release:
