@@ -8,6 +8,7 @@ import '../app.dart';
 import '../models/scan_record.dart';
 import '../services/open_food_facts_service.dart';
 import '../services/payload_classifier.dart';
+import '../widgets/ai_chat_sheet.dart';
 
 class ScanResultPage extends StatefulWidget {
   const ScanResultPage({
@@ -74,6 +75,21 @@ class _ScanResultPageState extends State<ScanResultPage> {
         const SnackBar(content: Text('Could not open this website')),
       );
     }
+  }
+
+  void _openAiAssistant() {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: const Color(0xFF0D1524),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+      ),
+      builder: (_) => AiChatSheet(
+        scanType: _classification.typeLabel,
+        scanContent: _classification.displayValue,
+      ),
+    );
   }
 
   Future<void> _speak() async {
@@ -201,6 +217,8 @@ class _ScanResultPageState extends State<ScanResultPage> {
               future: _productLookup,
               onLookup: _startProductLookup,
             ),
+          const SizedBox(height: 18),
+          _AskAiCard(onPressed: _openAiAssistant),
           const SizedBox(height: 18),
           if (classification.isWebLink)
             _PrimaryAction(
@@ -511,6 +529,70 @@ class _TrustNote extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+
+class _AskAiCard extends StatelessWidget {
+  const _AskAiCard({required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: const Color(0xFF13283A),
+      borderRadius: BorderRadius.circular(20),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: onPressed,
+        child: Padding(
+          padding: const EdgeInsets.all(17),
+          child: Row(
+            children: [
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: ScanWiseApp.cyan.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: const Icon(
+                  Icons.auto_awesome_rounded,
+                  color: ScanWiseApp.cyan,
+                ),
+              ),
+              const SizedBox(width: 12),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Ask AI about this scan',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    SizedBox(height: 4),
+                    Text(
+                      'Get a contextual explanation from your configured AI service',
+                      style: TextStyle(
+                        color: ScanWiseApp.muted,
+                        fontSize: 10,
+                        height: 1.4,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(Icons.arrow_forward_ios_rounded,
+                  color: ScanWiseApp.cyan, size: 15),
+            ],
+          ),
+        ),
       ),
     );
   }
