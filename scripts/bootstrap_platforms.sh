@@ -59,6 +59,9 @@ data["NSCameraUsageDescription"] = (
     "ScanWise uses your camera to scan QR codes and barcodes on your device."
 )
 data.setdefault("NSAppTransportSecurity", {})["NSAllowsLocalNetworking"] = True
+data["NSLocalNetworkUsageDescription"] = (
+    "ScanWise can connect to a self-hosted AI service on your local network when you configure one."
+)
 
 with open(path, "wb") as target:
     plistlib.dump(data, target)
