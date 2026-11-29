@@ -21,7 +21,10 @@ void main() {
       );
 
       expect(result.type, ScanContentType.wifi);
-      expect(result.displayValue, contains('P:••••••'));
+      expect(
+        result.displayValue,
+        'Wi-Fi configuration detected. Credentials hidden.',
+      );
       expect(result.displayValue, isNot(contains('secret123')));
     });
 
