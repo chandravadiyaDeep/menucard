@@ -73,7 +73,7 @@ Run the Android emulator build with the local backend:
 flutter run --dart-define=SCANWISE_AI_BASE_URL=http://10.0.2.2:8000
 ```
 
-For an iOS simulator on macOS, use `http://127.0.0.1:8000`. For a physical device, configure a trusted HTTPS endpoint or a properly secured private-LAN endpoint. The included API has no authentication and must not be exposed publicly. See [backend/README.md](backend/README.md).
+For an iOS simulator on macOS, use `http://127.0.0.1:8000`. The included API has no authentication and is intended for local emulator/simulator development only. Do not expose it to a physical device over an untrusted network or to the public internet. A production mobile connection requires HTTPS and authentication, which are not configured yet. See [backend/README.md](backend/README.md).
 
 Android debug APK:
 
