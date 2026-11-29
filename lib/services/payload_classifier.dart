@@ -106,7 +106,7 @@ class PayloadClassifier {
     if (raw.toUpperCase().startsWith('WIFI:')) {
       // Hide the entire Wi-Fi payload because escaped delimiters can make
       // partial password redaction unreliable. Copy remains user-initiated.
-      return ScanClassification(
+      return const ScanClassification(
         type: ScanContentType.wifi,
         typeLabel: 'WI-FI CONFIGURATION',
         title: 'Network details',
