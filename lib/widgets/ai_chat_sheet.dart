@@ -143,7 +143,7 @@ class _AiChatSheetState extends State<AiChatSheet> {
                     const SizedBox(width: 9),
                     Expanded(
                       child: Text(
-                        _assistant.isConfigured
+                        AiAssistantService.isConfigured
                             ? 'When you ask, the scan preview and your question are sent to the AI server configured in this build. Do not send sensitive information.'
                             : 'AI is not connected in this build yet. The app will not send your scan anywhere. Configure a local backend to enable questions.',
                         style: const TextStyle(
@@ -220,7 +220,7 @@ class _AiChatSheetState extends State<AiChatSheet> {
                   text: _answer!,
                 ),
               ],
-              if (!_assistant.isConfigured) ...[
+              if (!AiAssistantService.isConfigured) ...[
                 const SizedBox(height: 12),
                 const Text(
                   'For local development, start the backend in the repository and run the app with the correct SCANWISE_AI_BASE_URL for your emulator or device.',
