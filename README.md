@@ -55,6 +55,23 @@ The bootstrap script creates native Android/iOS scaffolding in a temporary direc
 
 ## Build
 
+### Optional local AI assistant
+
+Start the self-hosted model service from the repository root:
+
+```powershell
+docker compose up -d --build
+docker compose exec ollama ollama pull qwen3:1.7b
+```
+
+Run the Android emulator build with the local backend:
+
+```powershell
+flutter run --dart-define=SCANWISE_AI_BASE_URL=http://10.0.2.2:8000
+```
+
+For an iOS simulator on macOS, use `http://127.0.0.1:8000`. For a physical device, configure a trusted HTTPS endpoint or a properly secured private-LAN endpoint. The included API has no authentication and must not be exposed publicly. See [backend/README.md](backend/README.md).
+
 Android debug APK:
 
 ```powershell
@@ -88,7 +105,7 @@ iOS builds require macOS and Xcode. A signed App Store archive also requires you
 ## Important current limitations
 
 This is an MVP foundation, not yet a public-store release:
-- AI question answering is not connected. No API key or production AI hosting has been configured; do not present the current app as having working AI chat.
+- A contextual AI chat UI and self-hosted Ollama/FastAPI backend are included. AI works only when the backend is running and the app is built with its endpoint configured. No public production AI endpoint or authentication has been configured.
 - Open Food Facts is a food catalogue, not a universal product database. Many barcodes will not have a match.
 - Android and iOS builds must pass CI and then be tested on physical devices before release.
 - iOS App Store signing, store listing, privacy declarations, screenshots, and review submission are not configured.
