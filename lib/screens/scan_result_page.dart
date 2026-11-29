@@ -10,9 +10,14 @@ import '../services/open_food_facts_service.dart';
 import '../services/payload_classifier.dart';
 
 class ScanResultPage extends StatefulWidget {
-  const ScanResultPage({required this.record, super.key});
+  const ScanResultPage({
+    required this.record,
+    this.savedToHistory = true,
+    super.key,
+  });
 
   final ScanRecord record;
+  final bool savedToHistory;
 
   @override
   State<ScanResultPage> createState() => _ScanResultPageState();
@@ -21,7 +26,7 @@ class ScanResultPage extends StatefulWidget {
 class _ScanResultPageState extends State<ScanResultPage> {
   final FlutterTts _tts = FlutterTts();
   late final ScanClassification _classification;
-  late final Future<ProductLookupResult>? _productLookup;
+  Future<ProductLookupResult>? _productLookup;
 
   @override
   void initState() {
@@ -30,11 +35,16 @@ class _ScanResultPageState extends State<ScanResultPage> {
       rawValue: widget.record.rawValue,
       format: widget.record.format,
     );
-    _productLookup = _classification.isProductBarcode
-        ? OpenFoodFactsService().lookup(widget.record.rawValue)
-        : null;
+    // Product lookups are opt-in because the barcode is sent to an external catalogue.
+    _productLookup = null;
     _tts.setLanguage('en-US');
     _tts.setSpeechRate(0.48);
+  }
+
+  void _startProductLookup() {
+    setState(() {
+      _productLookup = OpenFoodFactsService().lookup(widget.record.rawValue);
+    });
   }
 
   Future<void> _copyValue() async {
@@ -49,7 +59,7 @@ class _ScanResultPageState extends State<ScanResultPage> {
     await SharePlus.instance.share(
       ShareParams(
         text: 'ScanWise scan\nType: ${_classification.typeLabel}\n'
-            '${widget.record.rawValue}',
+            '${_classification.displayValue}',
       ),
     );
   }
@@ -187,7 +197,10 @@ class _ScanResultPageState extends State<ScanResultPage> {
           ),
           const SizedBox(height: 18),
           if (classification.isProductBarcode && _productLookup != null)
-            _ProductDetails(future: _productLookup!),
+            _ProductDetails(
+              future: _productLookup,
+              onLookup: _startProductLookup,
+            ),
           const SizedBox(height: 18),
           if (classification.isWebLink)
             _PrimaryAction(
@@ -216,6 +229,14 @@ class _ScanResultPageState extends State<ScanResultPage> {
             ],
           ),
           const SizedBox(height: 22),
+          if (!widget.savedToHistory)
+            const Padding(
+              padding: EdgeInsets.only(bottom: 12),
+              child: Text(
+                'This scan was not saved to history to protect sensitive content or because local storage was unavailable.',
+                style: TextStyle(color: ScanWiseApp.muted, fontSize: 11),
+              ),
+            ),
           const _TrustNote(),
         ],
       ),
@@ -224,12 +245,50 @@ class _ScanResultPageState extends State<ScanResultPage> {
 }
 
 class _ProductDetails extends StatelessWidget {
-  const _ProductDetails({required this.future});
+  const _ProductDetails({
+    required this.future,
+    required this.onLookup,
+  });
 
-  final Future<ProductLookupResult> future;
+  final Future<ProductLookupResult>? future;
+  final VoidCallback onLookup;
 
   @override
   Widget build(BuildContext context) {
+    if (future == null) {
+      return _InfoCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'OPTIONAL FOOD CATALOGUE LOOKUP',
+              style: TextStyle(
+                color: ScanWiseApp.cyan,
+                fontSize: 10,
+                letterSpacing: 1.4,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 9),
+            const Text(
+              'The barcode only contains an identifier. If you continue, ScanWise will send that barcode number to Open Food Facts to look for a food product. Your camera image and other scan content are not sent.',
+              style: TextStyle(color: Colors.white70, height: 1.45),
+            ),
+            const SizedBox(height: 14),
+            OutlinedButton.icon(
+              onPressed: onLookup,
+              icon: const Icon(Icons.search_rounded, size: 18),
+              label: const Text('Look up food product'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: ScanWiseApp.cyan,
+                side: BorderSide(color: ScanWiseApp.cyan.withValues(alpha: 0.35)),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
     return FutureBuilder<ProductLookupResult>(
       future: future,
       builder: (context, snapshot) {
