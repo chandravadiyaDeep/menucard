@@ -69,6 +69,16 @@ jobs:
           path: build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
 
+      - name: Build release-mode test APKs
+        run: flutter build apk --release --split-per-abi
+
+      - name: Upload release-mode test APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: scanwise-android-release-test
+          path: build/app/outputs/flutter-apk/app-*-release.apk
+          if-no-files-found: error
+
       - name: Commit Dart formatting
         if: github.event_name == 'push'
         run: |
